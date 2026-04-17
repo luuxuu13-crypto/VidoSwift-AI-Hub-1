@@ -6,7 +6,7 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 
 ## Artifacts
 
-- **VidoSwift AI** (`artifacts/vidoswift-ai`): React + Vite static marketing/conversion site for a legitimate AI premium access and software offer hub. Cyber-dark visual identity, terminal-style eligibility scan, verification CTA link, compliant SEO metadata, `robots.txt`, and `sitemap.xml`.
+- **VidoSwift AI** (`artifacts/vidoswift-ai`): React + Vite static marketing/conversion site for a legitimate premium SaaS access intelligence hub. Uses a high-end Apple-style dark dashboard, 17-service catalog, service eligibility scan, branded verification CTA link, seven-language selector, visible SEO keyword/trend dashboard, JSON-LD, `robots.txt`, and `sitemap.xml`.
 - **API Server** (`artifacts/api-server`): Shared Express API service.
 - **Canvas** (`artifacts/mockup-sandbox`): Design/mockup preview workspace.
 

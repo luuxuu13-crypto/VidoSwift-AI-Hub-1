@@ -1,63 +1,68 @@
-import React, { useState, useEffect, useRef } from "react";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import React from "react";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import { Lock, ShieldCheck, Cpu, ArrowRight } from "lucide-react";
+import { ArrowRight, CheckCircle2, Globe2, LockKeyhole, ShieldCheck } from "lucide-react";
 
 interface VerificationModalProps {
   open: boolean;
   serviceName: string;
+  onClose: () => void;
 }
 
-export function VerificationModal({ open, serviceName }: VerificationModalProps) {
-  const handleUnlock = () => {
+export function VerificationModal({ open, serviceName, onClose }: VerificationModalProps) {
+  const handleVerify = () => {
     window.open("https://checkmyapp.space/cl/i/o4e4xq", "_blank", "noopener,noreferrer");
   };
 
   return (
-    <Dialog open={open} onOpenChange={() => {}}>
-      <DialogContent className="sm:max-w-md bg-[#0a0a0f] border-[#222] text-white p-0 overflow-hidden" hideCloseButton>
-        <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary via-secondary to-primary"></div>
-        
-        <div className="p-6 pt-8 text-center space-y-6">
-          <div className="mx-auto w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center border border-primary/30 mb-4 shadow-[0_0_20px_rgba(138,43,226,0.3)]">
-            <Lock className="w-8 h-8 text-primary" />
+    <Dialog open={open} onOpenChange={(nextOpen) => !nextOpen && onClose()}>
+      <DialogContent className="overflow-hidden border-white/10 bg-[#08080b] p-0 text-white shadow-[0_40px_160px_rgba(0,0,0,0.65)] sm:max-w-lg">
+        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/70 to-transparent" />
+        <div className="p-7">
+          <div className="mb-6 flex items-start justify-between gap-5">
+            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white text-black shadow-[0_18px_60px_rgba(255,255,255,0.18)]">
+              <ShieldCheck className="h-7 w-7" />
+            </div>
+            <div className="rounded-full border border-emerald-300/20 bg-emerald-300/10 px-3 py-1 text-xs font-semibold text-emerald-200">Secure checkpoint</div>
           </div>
-          
+
           <DialogHeader>
-            <DialogTitle className="text-2xl font-bold text-center tracking-tight">
-              Human Verification Required
-            </DialogTitle>
-            <DialogDescription className="text-center text-gray-400 text-base mt-2">
-              To finalize your access instructions for <span className="text-white font-semibold">{serviceName}</span>, please verify you are human.
+            <DialogTitle className="text-left text-3xl font-semibold tracking-[-0.04em]">Complete VidoSwift verification</DialogTitle>
+            <DialogDescription className="pt-3 text-left text-base leading-7 text-white/58">
+              Your {serviceName} eligibility scan is ready. Complete a branded human verification step to continue to the access guidance page.
             </DialogDescription>
           </DialogHeader>
 
-          <div className="bg-black/40 border border-white/5 rounded-lg p-4 text-left space-y-3">
-            <div className="flex items-start gap-3">
-              <ShieldCheck className="w-5 h-5 text-secondary shrink-0 mt-0.5" />
+          <div className="my-7 rounded-[26px] border border-white/10 bg-white/[0.045] p-5">
+            <div className="flex items-center justify-between border-b border-white/10 pb-4">
               <div>
-                <p className="text-sm font-medium text-white">Secure Session Validated</p>
-                <p className="text-xs text-gray-500">Your connection is encrypted and secure.</p>
+                <div className="text-sm font-semibold text-white">Security review</div>
+                <div className="mt-1 text-xs text-white/38">VidoSwift AI protected handoff</div>
               </div>
+              <LockKeyhole className="h-5 w-5 text-cyan-300" />
             </div>
-            <div className="flex items-start gap-3">
-              <Cpu className="w-5 h-5 text-secondary shrink-0 mt-0.5" />
-              <div>
-                <p className="text-sm font-medium text-white">Offer Eligibility Confirmed</p>
-                <p className="text-xs text-gray-500">Final step required to display instructions.</p>
-              </div>
+            <div className="mt-4 space-y-3">
+              {[
+                [CheckCircle2, "Session integrity confirmed"],
+                [Globe2, "USA availability signal reviewed"],
+                [ShieldCheck, "Human verification required before redirect"],
+              ].map(([Icon, text]) => {
+                const RowIcon = Icon as typeof CheckCircle2;
+                return (
+                  <div key={text as string} className="flex items-center gap-3 rounded-2xl bg-black/25 p-3">
+                    <RowIcon className="h-5 w-5 text-emerald-300" />
+                    <span className="text-sm text-white/70">{text as string}</span>
+                  </div>
+                );
+              })}
             </div>
           </div>
 
-          <Button 
-            className="w-full h-14 text-lg font-bold bg-primary hover:bg-primary/90 text-white border border-primary/50 shadow-[0_0_20px_rgba(138,43,226,0.4)] transition-all hover:scale-[1.02]"
-            onClick={handleUnlock}
-          >
-            Unlock Offer <ArrowRight className="ml-2 w-5 h-5" />
+          <Button className="h-14 w-full rounded-full bg-white text-base font-semibold text-black hover:bg-white/90" onClick={handleVerify}>
+            Continue to Verification <ArrowRight className="ml-2 h-5 w-5" />
           </Button>
-          
-          <p className="text-xs text-gray-600 mt-4">
-            By proceeding, you agree to our terms of service and secure access guidelines.
+          <p className="mt-4 text-center text-xs leading-5 text-white/35">
+            This is a VidoSwift-branded security checkpoint. It is not affiliated with Cloudflare or Google and does not request passwords.
           </p>
         </div>
       </DialogContent>
