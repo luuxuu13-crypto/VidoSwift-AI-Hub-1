@@ -19,7 +19,7 @@ run = "pnpm --filter @workspace/vidoswift-ai run dev"
 
 [services.production]
 build = [ "pnpm", "--filter", "@workspace/vidoswift-ai", "run", "build" ]
-publicDir = "artifacts/vidoswift-ai/dist/public"
+publicDir = "artifacts/vidoswift-ai"
 serve = "static"
 
 [[services.production.rewrites]]
